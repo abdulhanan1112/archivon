@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Signup";
+}
+
+<section class="py-4">
+    <div class="form-card card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+        <h1 class="h3 mb-3 text-center">Create Your Archivon Account</h1>
+        <p class="text-muted text-center mb-4">Join and start exploring books today</p>
+
+        <form>
+            <div class="mb-3">
+                <label for="fullName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" />
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" placeholder="name@example.com" />
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" placeholder="Create a password" />
+            </div>
+
+            <div class="mb-4">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Signup</button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="mb-1">Already have an account? <a asp-controller="Home" asp-action="Login">Login</a></p>
+            <a asp-controller="Home" asp-action="Index">Back to Home</a>
+        </div>
+    </div>
+</section>

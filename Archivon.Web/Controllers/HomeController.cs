@@ -11,7 +11,22 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult Privacy()
+    public IActionResult Login()
+    {
+        return View();
+    }
+
+    public IActionResult Signup()
+    {
+        return View();
+    }
+
+    public IActionResult About()
+    {
+        return View();
+    }
+
+    public IActionResult Contact()
     {
         return View();
     }

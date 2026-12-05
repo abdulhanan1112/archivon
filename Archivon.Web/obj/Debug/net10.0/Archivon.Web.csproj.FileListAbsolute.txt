@@ -22,7 +22,6 @@
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/scopedcss/Views/Shared/_Layout.cshtml.rz.scp.css
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/scopedcss/bundle/Archivon.Web.styles.css
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/scopedcss/projectbundle/Archivon.Web.bundle.scp.css
-/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/compressed/wigpe9e2ix-{0}-lugek5hnai-lugek5hnai.gz
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/compressed/oncqpxt1zi-{0}-61n19gt1b8-61n19gt1b8.gz
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/compressed/u37lzp576n-{0}-fr7q2aak1r-fr7q2aak1r.gz
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/compressed/jnc8we4cfc-{0}-bqjiyaj88i-bqjiyaj88i.gz
@@ -96,3 +95,4 @@
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/Archivon.Web.pdb
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/Archivon.Web.genruntimeconfig.cache
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/ref/Archivon.Web.dll
+/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/compressed/wigpe9e2ix-{0}-4dsw5itdy3-4dsw5itdy3.gz
