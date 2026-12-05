@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Archivon.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ee551dd0a6486713f413a6495f8cef1a659124a2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e40e2bc0779540f077d9818c4919fda1f1a068f")]
 [assembly: System.Reflection.AssemblyProductAttribute("Archivon.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Archivon.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
