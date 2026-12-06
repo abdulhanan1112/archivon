@@ -1,22 +1,36 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Archivon.Web.Models;
+using Archivon.Web.Repositories;
 
 namespace Archivon.Web.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index()
-    {
-        var books = new List<Book>
-        {
-            new() { Title = "The Pragmatic Programmer", Author = "Andrew Hunt", Price = 29.99m, CoverImageUrl = "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=500" },
-            new() { Title = "Clean Code", Author = "Robert C. Martin", Price = 24.50m, CoverImageUrl = "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500" },
-            new() { Title = "Introduction to Algorithms", Author = "Thomas H. Cormen", Price = 35.00m, CoverImageUrl = "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=500" },
-            new() { Title = "Design Patterns", Author = "Erich Gamma", Price = 27.75m, CoverImageUrl = "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500" }
-        };
+    private readonly IBookRepository _bookRepository;
 
+    public HomeController(IBookRepository bookRepository)
+    {
+        _bookRepository = bookRepository;
+    }
+
+    public async Task<IActionResult> Index()
+    {
+        var books = await _bookRepository.GetAllBooksAsync();
         return View(books);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> SearchBooks(string searchTerm)
+    {
+        if (string.IsNullOrWhiteSpace(searchTerm))
+        {
+            var all = await _bookRepository.GetAllBooksAsync();
+            return Json(all);
+        }
+
+        var books = await _bookRepository.SearchBooksAsync(searchTerm);
+        return Json(books);
     }
 
     public IActionResult About()

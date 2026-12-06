@@ -1,7 +1,13 @@
-﻿@model List<Archivon.Web.Models.Book>
+@model List<Archivon.Web.Models.Book>
 
 @{
     ViewData["Title"] = "Home";
+}
+
+@section Styles {
+    <style>
+        .book-card img { height: 220px; object-fit: cover; }
+    </style>
 }
 
 <section class="py-5">
@@ -10,7 +16,11 @@
         <p class="text-muted mb-0">Browse our featured books below.</p>
     </div>
 
-    <div class="row g-4">
+    <div class="mb-4">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search by title or author..." />
+    </div>
+
+    <div class="row g-4" id="booksContainer">
         @foreach (var book in Model)
         {
             <div class="col-12 col-md-6 col-lg-3">
@@ -19,7 +29,7 @@
                     <div class="card-body d-flex flex-column">
                         <h5 class="card-title">@book.Title</h5>
                         <p class="text-muted mb-2">by @book.Author</p>
-                        <p class="fw-semibold mb-3">$@book.Price</p>
+                        <p class="fw-semibold mb-3">PKR @book.Price</p>
                         <div class="mt-auto d-grid gap-2">
                             <button type="button" class="btn btn-primary">Add to Cart</button>
                             <button type="button" class="btn btn-outline-primary">Favourite</button>
@@ -29,4 +39,45 @@
             </div>
         }
     </div>
+    <div id="noResults" class="text-center text-muted mt-4 d-none">No books found.</div>
 </section>
+
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const container = document.getElementById('booksContainer');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', async function () {
+            const term = searchInput.value.trim();
+            const response = await fetch(`/Home/SearchBooks?searchTerm=${encodeURIComponent(term)}`);
+            const books = await response.json();
+
+            container.innerHTML = '';
+            if (books.length === 0) {
+                noResults.classList.remove('d-none');
+                return;
+            }
+            noResults.classList.add('d-none');
+
+            books.forEach(book => {
+                const col = document.createElement('div');
+                col.className = 'col-12 col-md-6 col-lg-3';
+                col.innerHTML = `
+                    <div class="card book-card border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+                        <img src="${book.coverImageUrl}" class="card-img-top" alt="${book.title} cover" />
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">${book.title}</h5>
+                            <p class="text-muted mb-2">by ${book.author}</p>
+                            <p class="fw-semibold mb-3">PKR ${book.price}</p>
+                            <div class="mt-auto d-grid gap-2">
+                                <button type="button" class="btn btn-primary">Add to Cart</button>
+                                <button type="button" class="btn btn-outline-primary">Favourite</button>
+                            </div>
+                        </div>
+                    </div>`;
+                container.appendChild(col);
+            });
+        });
+    </script>
+}
