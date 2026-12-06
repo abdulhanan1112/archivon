@@ -2,21 +2,28 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Archivon.Web.Models;
 using Archivon.Web.Repositories;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace Archivon.Web.Controllers;
 
 public class HomeController : Controller
 {
     private readonly IBookRepository _bookRepository;
+    private readonly IMemoryCache _cache;
 
-    public HomeController(IBookRepository bookRepository)
+    public HomeController(IBookRepository bookRepository, IMemoryCache cache)
     {
         _bookRepository = bookRepository;
+        _cache = cache;
     }
 
     public async Task<IActionResult> Index()
     {
-        var books = await _bookRepository.GetAllBooksAsync();
+        if (!_cache.TryGetValue("books", out IEnumerable<Book>? books))
+        {
+            books = await _bookRepository.GetAllBooksAsync();
+            _cache.Set("books", books, TimeSpan.FromMinutes(5));
+        }
         return View(books);
     }
 

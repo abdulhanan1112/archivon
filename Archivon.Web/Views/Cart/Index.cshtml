@@ -1,0 +1,22 @@
+@model List<Archivon.Web.Models.CartItem>
+@{ ViewData["Title"] = "Cart"; }
+<table class="table">
+    <thead><tr><th>Title</th><th>Qty</th><th>Price</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.Quantity</td>
+            <td>PKR @(item.Price * item.Quantity)</td>
+            <td>
+                <form asp-action="Remove" method="post">
+                    <input type="hidden" name="bookId" value="@item.BookId" />
+                    <button class="btn btn-sm btn-danger" type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+<p class="fw-bold">Total: PKR @Model.Sum(i => i.Price * i.Quantity)</p>

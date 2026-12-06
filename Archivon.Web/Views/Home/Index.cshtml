@@ -31,7 +31,7 @@
                         <p class="text-muted mb-2">by @book.Author</p>
                         <p class="fw-semibold mb-3">PKR @book.Price</p>
                         <div class="mt-auto d-grid gap-2">
-                            <button type="button" class="btn btn-primary">Add to Cart</button>
+                            <button type="button" class="btn btn-primary add-to-cart" data-id="@book.Id" data-title="@book.Title">Add to Cart</button>
                             <button type="button" class="btn btn-outline-primary">Favourite</button>
                         </div>
                     </div>
@@ -40,6 +40,11 @@
         }
     </div>
     <div id="noResults" class="text-center text-muted mt-4 d-none">No books found.</div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="cartToast" class="toast" role="alert">
+            <div class="toast-body"></div>
+        </div>
+    </div>
 </section>
 
 @section Scripts {
@@ -71,13 +76,28 @@
                             <p class="text-muted mb-2">by ${book.author}</p>
                             <p class="fw-semibold mb-3">PKR ${book.price}</p>
                             <div class="mt-auto d-grid gap-2">
-                                <button type="button" class="btn btn-primary">Add to Cart</button>
+                                <button type="button" class="btn btn-primary add-to-cart" data-id="${book.id}" data-title="${book.title}">Add to Cart</button>
                                 <button type="button" class="btn btn-outline-primary">Favourite</button>
                             </div>
                         </div>
                     </div>`;
                 container.appendChild(col);
             });
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script>
+        const connection = new signalR.HubConnectionBuilder().withUrl('/notificationHub').build();
+        connection.start();
+        document.addEventListener('click', async function(e){
+            const btn = e.target.closest('.add-to-cart');
+            if(!btn) return;
+            const id = btn.dataset.id;
+            const title = btn.dataset.title;
+            await fetch('/Cart/Add', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:`bookId=${id}` });
+            const toastEl = document.getElementById('cartToast');
+            toastEl.querySelector('.toast-body').textContent = title + ' added to cart';
+            new bootstrap.Toast(toastEl).show();
         });
     </script>
 }
