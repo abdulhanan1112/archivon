@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using System.Text.Json;
 using Archivon.Web.Models;
 using Archivon.Web.Repositories;
 
 namespace Archivon.Web.Controllers;
 
+[Authorize]
 public class CartController : Controller
 {
     private readonly IBookRepository _bookRepository;
@@ -27,6 +29,11 @@ public class CartController : Controller
         HttpContext.Session.SetString("Cart", JsonSerializer.Serialize(cart));
     }
 
+    private int GetCartCount(List<CartItem> cart)
+    {
+        return cart.Sum(i => i.Quantity);
+    }
+
     public IActionResult Index()
     {
         var cart = GetCart();
@@ -47,7 +54,8 @@ public class CartController : Controller
             existing.Quantity++;
 
         SaveCart(cart);
-        return Json(new { success = true, title = book.Title });
+        var count = GetCartCount(cart);
+        return Json(new { success = true, title = book.Title, cartCount = count });
     }
 
     [HttpPost]
@@ -56,6 +64,13 @@ public class CartController : Controller
         var cart = GetCart();
         cart.RemoveAll(c => c.BookId == bookId);
         SaveCart(cart);
+        var count = GetCartCount(cart);
+        
+        if (Request.Headers["X-Requested-With"] == "XMLHttpRequest" || Request.Headers["Accept"].ToString().Contains("application/json"))
+        {
+            return Json(new { success = true, cartCount = count });
+        }
+        
         return RedirectToAction("Index");
     }
 }

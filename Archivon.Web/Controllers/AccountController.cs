@@ -88,6 +88,7 @@ public class AccountController : Controller
     public async Task<IActionResult> Logout()
     {
         await _signInManager.SignOutAsync();
-        return RedirectToAction("Index", "Home");
+        HttpContext.Session.Remove("Cart");
+        return RedirectToAction("Login", "Account");
     }
 }

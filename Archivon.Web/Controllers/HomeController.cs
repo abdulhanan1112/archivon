@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Archivon.Web.Models;
 using Archivon.Web.Repositories;
 using Microsoft.Extensions.Caching.Memory;
@@ -17,6 +18,7 @@ public class HomeController : Controller
         _cache = cache;
     }
 
+    [Authorize]
     public async Task<IActionResult> Index()
     {
         if (!_cache.TryGetValue("books", out IEnumerable<Book>? books))
@@ -25,6 +27,18 @@ public class HomeController : Controller
             _cache.Set("books", books, TimeSpan.FromMinutes(5));
         }
         return View((List<Book>)books);
+    }
+
+    [AllowAnonymous]
+    public IActionResult Login()
+    {
+        return RedirectToAction("Login", "Account");
+    }
+
+    [AllowAnonymous]
+    public IActionResult Signup()
+    {
+        return RedirectToAction("Register", "Account");
     }
 
     [HttpGet]
@@ -43,16 +57,6 @@ public class HomeController : Controller
     public IActionResult About()
     {
         return View();
-    }
-
-    public IActionResult Login()
-    {
-        return RedirectToAction("Login", "Account");
-    }
-
-    public IActionResult Signup()
-    {
-        return RedirectToAction("Register", "Account");
     }
 
     public IActionResult Contact()

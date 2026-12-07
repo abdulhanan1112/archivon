@@ -94,10 +94,18 @@
             if(!btn) return;
             const id = btn.dataset.id;
             const title = btn.dataset.title;
-            await fetch('/Cart/Add', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:`bookId=${id}` });
-            const toastEl = document.getElementById('cartToast');
-            toastEl.querySelector('.toast-body').textContent = title + ' added to cart';
-            new bootstrap.Toast(toastEl).show();
+            const response = await fetch('/Cart/Add', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:`bookId=${id}` });
+            const data = await response.json();
+            if (data.success) {
+                const toastEl = document.getElementById('cartToast');
+                toastEl.querySelector('.toast-body').textContent = title + ' added to cart';
+                new bootstrap.Toast(toastEl).show();
+                // Update navbar cart count
+                const cartLink = document.querySelector('a[asp-controller="Cart"]');
+                if (cartLink) {
+                    cartLink.textContent = 'Cart (' + data.cartCount + ')';
+                }
+            }
         });
     </script>
 }
