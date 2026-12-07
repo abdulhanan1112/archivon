@@ -24,7 +24,7 @@ public class HomeController : Controller
             books = await _bookRepository.GetAllBooksAsync();
             _cache.Set("books", books, TimeSpan.FromMinutes(5));
         }
-        return View(books);
+        return View((List<Book>)books);
     }
 
     [HttpGet]
