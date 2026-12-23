@@ -1,0 +1,63 @@
+:root {
+  --archivon-primary: #1f4d8c;
+  --archivon-secondary: #f3f7ff;
+  --archivon-text: #1f2937;
+}
+
+html {
+  font-size: 15px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  color: var(--archivon-text);
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 40%);
+}
+
+.navbar-brand {
+  color: var(--archivon-primary) !important;
+  letter-spacing: 0.4px;
+}
+
+.nav-link {
+  font-weight: 500;
+}
+
+.btn-primary {
+  background-color: var(--archivon-primary);
+  border-color: var(--archivon-primary);
+}
+
+.btn-outline-primary {
+  color: var(--archivon-primary);
+  border-color: var(--archivon-primary);
+}
+
+.hero-section {
+  background: var(--archivon-secondary);
+}
+
+.book-card {
+  transition: transform 0.2s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+}
+
+.book-card img {
+  height: 280px;
+  object-fit: cover;
+}
+
+.form-card {
+  max-width: 540px;
+  margin: 0 auto;
+}

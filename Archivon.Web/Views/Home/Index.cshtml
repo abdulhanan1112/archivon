@@ -48,6 +48,7 @@
 </section>
 
 @section Scripts {
+    <script src="~/js/cart.js" asp-append-version="true"></script>
     <script>
         const searchInput = document.getElementById('searchInput');
         const container = document.getElementById('booksContainer');
@@ -83,29 +84,6 @@
                     </div>`;
                 container.appendChild(col);
             });
-        });
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
-    <script>
-        const connection = new signalR.HubConnectionBuilder().withUrl('/notificationHub').build();
-        connection.start();
-        document.addEventListener('click', async function(e){
-            const btn = e.target.closest('.add-to-cart');
-            if(!btn) return;
-            const id = btn.dataset.id;
-            const title = btn.dataset.title;
-            const response = await fetch('/Cart/Add', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:`bookId=${id}` });
-            const data = await response.json();
-            if (data.success) {
-                const toastEl = document.getElementById('cartToast');
-                toastEl.querySelector('.toast-body').textContent = title + ' added to cart';
-                new bootstrap.Toast(toastEl).show();
-                // Update navbar cart count
-                const cartLink = document.querySelector('a[asp-controller="Cart"]');
-                if (cartLink) {
-                    cartLink.textContent = 'Cart (' + data.cartCount + ')';
-                }
-            }
         });
     </script>
 }

@@ -22,38 +22,5 @@
 <p class="fw-bold">Total: PKR @Model.Sum(i => i.Price * i.Quantity)</p>
 
 @section Scripts {
-    <script>
-        document.addEventListener('click', async function(e) {
-            const btn = e.target.closest('.remove-btn');
-            if (!btn) return;
-            e.preventDefault();
-            const form = btn.closest('.remove-form');
-            const bookId = form.dataset.bookId;
-            const response = await fetch('/Cart/Remove', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: `bookId=${bookId}`
-            });
-            const data = await response.json();
-            if (data.success) {
-                form.closest('tr').remove();
-                const cartLink = document.querySelector('a[asp-controller="Cart"]');
-                if (cartLink) {
-                    cartLink.textContent = 'Cart (' + data.cartCount + ')';
-                }
-                // Update total
-                const totalEl = document.querySelector('p.fw-bold');
-                if (totalEl) {
-                    // Recalculate total from remaining rows
-                    let total = 0;
-                    document.querySelectorAll('tbody tr').forEach(row => {
-                        const qty = parseInt(row.cells[1].textContent);
-                        const price = parseFloat(row.cells[2].textContent.replace('PKR ', ''));
-                        total += price;
-                    });
-                    totalEl.textContent = 'Total: PKR ' + total;
-                }
-            }
-        });
-    </script>
+    <script src="~/js/cart.js" asp-append-version="true"></script>
 }

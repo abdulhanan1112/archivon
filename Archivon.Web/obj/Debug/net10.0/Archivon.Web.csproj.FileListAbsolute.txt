@@ -192,3 +192,11 @@
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/Archivon.Web.genruntimeconfig.cache
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/ref/Archivon.Web.dll
 /home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/bin/Debug/net10.0/Microsoft.VisualStudio.SolutionPersistence.dll
+/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/bin/Debug/net10.0/publish/web.config
+/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/bin/Debug/net10.0/publish/appsettings.Development.json
+/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/bin/Debug/net10.0/publish/appsettings.json
+/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/bin/Debug/net10.0/publish/Archivon.Web.deps.json
+/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/bin/Debug/net10.0/publish/Archivon.Web.runtimeconfig.json
+/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/bin/Debug/net10.0/publish/Archivon.Web.staticwebassets.endpoints.json
+/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/compressed/wetjzpf2fq-{0}-1rjdk5j32q-1rjdk5j32q.gz
+/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/obj/Debug/net10.0/compressed/ea24iy9lw8-{0}-nant576et4-nant576et4.gz

@@ -1,6 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.SignalR;
+using System.Security.Claims;
 using System.Text.Json;
+using Archivon.Web.Hubs;
 using Archivon.Web.Models;
 using Archivon.Web.Repositories;
 
@@ -11,11 +15,15 @@ public class CartController : Controller
 {
     private readonly IBookRepository _bookRepository;
     private readonly IRepository<Book> _repo;
+    private readonly IAntiforgery _antiforgery;
+    private readonly IHubContext<NotificationHub> _hubContext;
 
-    public CartController(IBookRepository bookRepository, IRepository<Book> repo)
+    public CartController(IBookRepository bookRepository, IRepository<Book> repo, IAntiforgery antiforgery, IHubContext<NotificationHub> hubContext)
     {
         _bookRepository = bookRepository;
         _repo = repo;
+        _antiforgery = antiforgery;
+        _hubContext = hubContext;
     }
 
     private List<CartItem> GetCart()
@@ -41,10 +49,11 @@ public class CartController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Add(int bookId)
     {
         var book = await _repo.GetByIdAsync(bookId);
-        if (book == null) return NotFound();
+        if (book == null) return NotFound(new { success = false, message = "Book not found." });
 
         var cart = GetCart();
         var existing = cart.FirstOrDefault(c => c.BookId == bookId);
@@ -55,22 +64,50 @@ public class CartController : Controller
 
         SaveCart(cart);
         var count = GetCartCount(cart);
-        return Json(new { success = true, title = book.Title, cartCount = count });
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId != null)
+        {
+            await _hubContext.Clients.Group($"user_{userId}").SendAsync("ReceiveNotification", new
+            {
+                title = book.Title,
+                message = $"{book.Title} added to your cart successfully!",
+                cartCount = count
+            });
+        }
+
+        return Json(new { success = true, title = book.Title, cartCount = count, message = "Book added to cart successfully." });
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public IActionResult Remove(int bookId)
     {
         var cart = GetCart();
+        var item = cart.FirstOrDefault(c => c.BookId == bookId);
+        if (item == null) return NotFound(new { success = false, message = "Item not found in cart." });
+
         cart.RemoveAll(c => c.BookId == bookId);
         SaveCart(cart);
         var count = GetCartCount(cart);
         
-        if (Request.Headers["X-Requested-With"] == "XMLHttpRequest" || Request.Headers["Accept"].ToString().Contains("application/json"))
-        {
-            return Json(new { success = true, cartCount = count });
-        }
+        return Json(new { success = true, cartCount = count, message = "Book removed from cart." });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult UpdateQuantity(int bookId, int quantity)
+    {
+        if (quantity < 1) return BadRequest(new { success = false, message = "Quantity must be at least 1." });
+
+        var cart = GetCart();
+        var item = cart.FirstOrDefault(c => c.BookId == bookId);
+        if (item == null) return NotFound(new { success = false, message = "Item not found in cart." });
+
+        item.Quantity = quantity;
+        SaveCart(cart);
+        var count = GetCartCount(cart);
         
-        return RedirectToAction("Index");
+        return Json(new { success = true, cartCount = count, message = "Quantity updated." });
     }
 }

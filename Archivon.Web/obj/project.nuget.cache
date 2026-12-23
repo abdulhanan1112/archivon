@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "nr1OFhS3w6g=",
+  "dgSpecHash": "/BIkez7Wh2M=",
   "success": true,
   "projectFilePath": "/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/Archivon.Web.csproj",
   "expectedPackageFiles": [
@@ -14,13 +14,13 @@
     "/home/abdulhanan1112/.nuget/packages/microsoft.codeanalysis.csharp.workspaces/5.0.0/microsoft.codeanalysis.csharp.workspaces.5.0.0.nupkg.sha512",
     "/home/abdulhanan1112/.nuget/packages/microsoft.codeanalysis.workspaces.common/5.0.0/microsoft.codeanalysis.workspaces.common.5.0.0.nupkg.sha512",
     "/home/abdulhanan1112/.nuget/packages/microsoft.codeanalysis.workspaces.msbuild/5.0.0/microsoft.codeanalysis.workspaces.msbuild.5.0.0.nupkg.sha512",
-    "/home/abdulhanan1112/.nuget/packages/microsoft.entityframeworkcore/10.0.15/microsoft.entityframeworkcore.10.0.15.nupkg.sha512",
-    "/home/abdulhanan1112/.nuget/packages/microsoft.entityframeworkcore.abstractions/10.0.15/microsoft.entityframeworkcore.abstractions.10.0.15.nupkg.sha512",
-    "/home/abdulhanan1112/.nuget/packages/microsoft.entityframeworkcore.analyzers/10.0.15/microsoft.entityframeworkcore.analyzers.10.0.15.nupkg.sha512",
-    "/home/abdulhanan1112/.nuget/packages/microsoft.entityframeworkcore.design/10.0.15/microsoft.entityframeworkcore.design.10.0.15.nupkg.sha512",
-    "/home/abdulhanan1112/.nuget/packages/microsoft.entityframeworkcore.relational/10.0.15/microsoft.entityframeworkcore.relational.10.0.15.nupkg.sha512",
+    "/home/abdulhanan1112/.nuget/packages/microsoft.entityframeworkcore/10.0.16/microsoft.entityframeworkcore.10.0.16.nupkg.sha512",
+    "/home/abdulhanan1112/.nuget/packages/microsoft.entityframeworkcore.abstractions/10.0.16/microsoft.entityframeworkcore.abstractions.10.0.16.nupkg.sha512",
+    "/home/abdulhanan1112/.nuget/packages/microsoft.entityframeworkcore.analyzers/10.0.16/microsoft.entityframeworkcore.analyzers.10.0.16.nupkg.sha512",
+    "/home/abdulhanan1112/.nuget/packages/microsoft.entityframeworkcore.design/10.0.16/microsoft.entityframeworkcore.design.10.0.16.nupkg.sha512",
+    "/home/abdulhanan1112/.nuget/packages/microsoft.entityframeworkcore.relational/10.0.16/microsoft.entityframeworkcore.relational.10.0.16.nupkg.sha512",
     "/home/abdulhanan1112/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/11.0.0/microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
-    "/home/abdulhanan1112/.nuget/packages/microsoft.extensions.dependencymodel/10.0.15/microsoft.extensions.dependencymodel.10.0.15.nupkg.sha512",
+    "/home/abdulhanan1112/.nuget/packages/microsoft.extensions.dependencymodel/10.0.16/microsoft.extensions.dependencymodel.10.0.16.nupkg.sha512",
     "/home/abdulhanan1112/.nuget/packages/microsoft.extensions.logging.abstractions/11.0.0/microsoft.extensions.logging.abstractions.11.0.0.nupkg.sha512",
     "/home/abdulhanan1112/.nuget/packages/microsoft.visualstudio.solutionpersistence/1.0.52/microsoft.visualstudio.solutionpersistence.1.0.52.nupkg.sha512",
     "/home/abdulhanan1112/.nuget/packages/mono.texttemplating/3.0.0/mono.texttemplating.3.0.0.nupkg.sha512",
@@ -36,5 +36,18 @@
     "/home/abdulhanan1112/.nuget/packages/system.composition.typedparts/9.0.0/system.composition.typedparts.9.0.0.nupkg.sha512",
     "/home/abdulhanan1112/.nuget/packages/system.diagnostics.diagnosticsource/11.0.0/system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc",
+      "projectPath": "/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/Archivon.Web.csproj",
+      "warningLevel": 1,
+      "filePath": "/home/abdulhanan1112/RiderProjects/Archivon/Archivon.Web/Archivon.Web.csproj",
+      "libraryId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }
