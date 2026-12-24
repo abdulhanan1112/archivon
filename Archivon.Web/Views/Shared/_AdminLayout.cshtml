@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin</title>
+    @Html.AntiForgeryToken()
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Admin" asp-action="Dashboard">Archivon Admin</a>
+            <div>
+                <a class="btn btn-outline-light btn-sm me-2" asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+                <a class="btn btn-outline-light btn-sm me-2" asp-controller="Admin" asp-action="Books">Manage Books</a>
+                <a class="btn btn-outline-light btn-sm me-2" asp-controller="Admin" asp-action="Create">Add Book</a>
+                <a class="btn btn-outline-light btn-sm me-2" asp-controller="Home" asp-action="Index">Storefront</a>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                    <button class="btn btn-outline-light btn-sm">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <div class="container py-4">
+        @RenderBody()
+    </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="adminToast" class="toast" role="alert"><div class="toast-body"></div></div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script src="~/js/admin-notifications.js" asp-append-version="true"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

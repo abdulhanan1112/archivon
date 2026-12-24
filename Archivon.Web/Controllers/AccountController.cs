@@ -72,6 +72,7 @@ public class AccountController : Controller
         var createResult = await _userManager.CreateAsync(user, model.Password);
         if (createResult.Succeeded)
         {
+            await _userManager.AddToRoleAsync(user, "User");
             await _signInManager.SignInAsync(user, isPersistent: false);
             return RedirectToAction("Index", "Home");
         }

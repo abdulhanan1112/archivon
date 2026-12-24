@@ -1,0 +1,33 @@
+@model IEnumerable<Archivon.Web.Models.Book>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Manage Books";
+}
+<h2>Manage Books</h2>
+<table class="table table-striped mt-3">
+    <thead><tr><th>Id</th><th>Title</th><th>Author</th><th>Price</th><th>Available</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.Id</td>
+            <td>@b.Title</td>
+            <td>@b.Author</td>
+            <td>@b.Price</td>
+            <td>@b.IsAvailable</td>
+            <td>
+                <a class="btn btn-sm btn-primary" asp-action="Edit" asp-route-id="@b.Id">Edit</a>
+                <form asp-action="Delete" method="post" class="d-inline">
+                    <input type="hidden" name="id" value="@b.Id" />
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</button>
+                </form>
+                <form asp-action="ToggleAvailability" method="post" class="d-inline">
+                    <input type="hidden" name="id" value="@b.Id" />
+                    <input type="hidden" name="isAvailable" value="@(!b.IsAvailable)" />
+                    <button class="btn btn-sm btn-secondary">Toggle</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

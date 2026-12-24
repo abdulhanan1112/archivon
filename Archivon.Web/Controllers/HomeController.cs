@@ -21,10 +21,10 @@ public class HomeController : Controller
     [Authorize]
     public async Task<IActionResult> Index()
     {
-        if (!_cache.TryGetValue("books", out IEnumerable<Book>? books))
+        if (!_cache.TryGetValue("Books_All", out IEnumerable<Book>? books))
         {
             books = await _bookRepository.GetAllBooksAsync();
-            _cache.Set("books", books, TimeSpan.FromMinutes(5));
+            _cache.Set("Books_All", books, TimeSpan.FromMinutes(5));
         }
         return View((List<Book>)books);
     }
@@ -54,7 +54,8 @@ public class HomeController : Controller
         return Json(books);
     }
 
-    public IActionResult About()
+    [AllowAnonymous]
+    public IActionResult AccessDenied()
     {
         return View();
     }

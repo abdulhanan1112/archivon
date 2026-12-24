@@ -14,6 +14,10 @@ public class NotificationHub : Hub
         {
             await Groups.AddToGroupAsync(Context.ConnectionId, $"user_{userId}");
         }
+        if (Context.User?.IsInRole("Admin") == true)
+        {
+            await Groups.AddToGroupAsync(Context.ConnectionId, "admins");
+        }
         await base.OnConnectedAsync();
     }
 }

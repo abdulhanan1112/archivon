@@ -1,0 +1,15 @@
+@model Archivon.Web.Models.Book
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add Book";
+}
+<h2>Add Book</h2>
+<form asp-action="Create" method="post" class="mt-3">
+    <div class="mb-3"><label>Title</label><input asp-for="Title" class="form-control" /></div>
+    <div class="mb-3"><label>Author</label><input asp-for="Author" class="form-control" /></div>
+    <div class="mb-3"><label>Description</label><textarea asp-for="Description" class="form-control"></textarea></div>
+    <div class="mb-3"><label>Price</label><input asp-for="Price" class="form-control" /></div>
+    <div class="mb-3"><label>Cover Image URL</label><input asp-for="CoverImageUrl" class="form-control" /></div>
+    <div class="form-check mb-3"><input asp-for="IsAvailable" class="form-check-input" /><label class="form-check-label">Available</label></div>
+    <button class="btn btn-primary">Save</button>
+</form>
