@@ -45,4 +45,40 @@ public class BookRepository : IBookRepository
         using var connection = new NpgsqlConnection(_connectionString);
         return await connection.QueryFirstOrDefaultAsync<Book>(sql, new { id });
     }
+
+    public async Task AddBookAsync(Book book)
+    {
+        const string sql = @"
+INSERT INTO books (title, author, description, price, cover_image_url, is_available, created_at)
+VALUES (@Title, @Author, @Description, @Price, @CoverImageUrl, @IsAvailable, @CreatedAt)
+RETURNING id;";
+
+        using var connection = new NpgsqlConnection(_connectionString);
+        var id = await connection.QuerySingleAsync<int>(sql, book);
+        book.Id = id;
+    }
+
+    public async Task UpdateBookAsync(Book book)
+    {
+        const string sql = @"
+UPDATE books
+SET title = @Title,
+    author = @Author,
+    description = @Description,
+    price = @Price,
+    cover_image_url = @CoverImageUrl,
+    is_available = @IsAvailable
+WHERE id = @Id";
+
+        using var connection = new NpgsqlConnection(_connectionString);
+        await connection.ExecuteAsync(sql, book);
+    }
+
+    public async Task DeleteBookAsync(int id)
+    {
+        const string sql = "DELETE FROM books WHERE id = @id";
+
+        using var connection = new NpgsqlConnection(_connectionString);
+        await connection.ExecuteAsync(sql, new { id });
+    }
 }

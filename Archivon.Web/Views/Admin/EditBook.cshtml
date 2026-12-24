@@ -1,0 +1,59 @@
+@model Archivon.Web.Models.Book
+
+@{
+    ViewData["Title"] = "Edit Book";
+}
+
+<section class="container page page-narrow">
+    <h1>Edit Book</h1>
+
+    <a asp-action="Books" class="btn btn-ghost mb-3 d-inline-block">Back to Books</a>
+
+    <form asp-action="EditBook" method="post" class="panel">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="form-error"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="field-error"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Author" class="form-label"></label>
+            <input asp-for="Author" class="form-control" />
+            <span asp-validation-for="Author" class="field-error"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Description" class="field-error"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label"></label>
+            <input asp-for="Price" class="form-control" type="number" step="0.01" min="0" />
+            <span asp-validation-for="Price" class="field-error"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CoverImageUrl" class="form-label"></label>
+            <input asp-for="CoverImageUrl" class="form-control" />
+            <span asp-validation-for="CoverImageUrl" class="field-error"></span>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="IsAvailable" class="form-check-input" />
+            <label asp-for="IsAvailable" class="form-check-label"></label>
+            <span asp-validation-for="IsAvailable" class="field-error"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a asp-action="Books" class="btn btn-ghost">Cancel</a>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

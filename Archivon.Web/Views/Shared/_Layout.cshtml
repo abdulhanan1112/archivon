@@ -45,9 +45,16 @@
                             <a class="nav-link @(controller == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Books</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link nav-user @(action == "Profile" ? "active" : "")" asp-controller="Account" asp-action="Profile"
+                            <a class="nav-link @(action == "Profile" ? "active" : "")" asp-controller="Account" asp-action="Profile"
                                title="Your profile">@displayName</a>
                         </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(controller == "Admin" ? "active" : "")" asp-controller="Admin" asp-action="Index"
+                                   title="Admin panel">Admin</a>
+                            </li>
+                        }
                         <li class="nav-item">
                             <form asp-controller="Account" asp-action="Logout" method="post">
                                 <button type="submit" class="nav-link">Logout</button>

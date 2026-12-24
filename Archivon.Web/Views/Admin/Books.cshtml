@@ -1,0 +1,50 @@
+@model List<Archivon.Web.Models.Book>
+
+@{
+    ViewData["Title"] = "Manage Books";
+}
+
+<section class="container page">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Manage Books</h1>
+        <a asp-action="AddBook" class="btn btn-primary">Add Book</a>
+    </div>
+
+    <a asp-action="Index" class="btn btn-ghost mb-3 d-inline-block">Back to Dashboard</a>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="empty-state">
+            <h3>No books</h3>
+            <p>Add your first book to get started.</p>
+        </div>
+    }
+    else
+    {
+        <div class="book-grid">
+            @foreach (var book in Model)
+            {
+                <article class="book-card">
+                    <div class="book-card-cover">
+                        <partial name="_BookCover" model="book" />
+                    </div>
+                    <div class="book-card-info">
+                        <h3 class="book-title">@book.Title</h3>
+                        <p class="book-author">@book.Author</p>
+                        <p class="book-price">PKR @book.Price.ToString("N2")</p>
+                        <span class="badge @(book.IsAvailable ? "bg-success" : "bg-secondary")">
+                            @(book.IsAvailable ? "Available" : "Unavailable")
+                        </span>
+                    </div>
+                    <div class="book-card-actions">
+                        <a asp-action="EditBook" asp-route-id="@book.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form asp-action="DeleteBook" asp-route-id="@book.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Delete this book? This cannot be undone.')">Delete</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>
