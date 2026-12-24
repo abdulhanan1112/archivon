@@ -1,12 +1,11 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Antiforgery;
-using Microsoft.AspNetCore.SignalR;
 using System.Security.Claims;
-using System.Text.Json;
+using Archivon.Web.Helpers;
 using Archivon.Web.Hubs;
 using Archivon.Web.Models;
 using Archivon.Web.Repositories;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 
 namespace Archivon.Web.Controllers;
 
@@ -14,100 +13,104 @@ namespace Archivon.Web.Controllers;
 public class CartController : Controller
 {
     private readonly IBookRepository _bookRepository;
-    private readonly IRepository<Book> _repo;
-    private readonly IAntiforgery _antiforgery;
     private readonly IHubContext<NotificationHub> _hubContext;
 
-    public CartController(IBookRepository bookRepository, IRepository<Book> repo, IAntiforgery antiforgery, IHubContext<NotificationHub> hubContext)
+    public CartController(IBookRepository bookRepository, IHubContext<NotificationHub> hubContext)
     {
         _bookRepository = bookRepository;
-        _repo = repo;
-        _antiforgery = antiforgery;
         _hubContext = hubContext;
-    }
-
-    private List<CartItem> GetCart()
-    {
-        var json = HttpContext.Session.GetString("Cart");
-        return string.IsNullOrEmpty(json) ? new List<CartItem>() : JsonSerializer.Deserialize<List<CartItem>>(json)!;
-    }
-
-    private void SaveCart(List<CartItem> cart)
-    {
-        HttpContext.Session.SetString("Cart", JsonSerializer.Serialize(cart));
-    }
-
-    private int GetCartCount(List<CartItem> cart)
-    {
-        return cart.Sum(i => i.Quantity);
     }
 
     public IActionResult Index()
     {
-        var cart = GetCart();
-        return View(cart);
+        return View(HttpContext.Session.GetCart());
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Add(int bookId)
     {
-        var book = await _repo.GetByIdAsync(bookId);
-        if (book == null) return NotFound(new { success = false, message = "Book not found." });
-
-        var cart = GetCart();
-        var existing = cart.FirstOrDefault(c => c.BookId == bookId);
-        if (existing == null)
-            cart.Add(new CartItem { BookId = book.Id, Title = book.Title, Price = book.Price, Quantity = 1 });
-        else
-            existing.Quantity++;
-
-        SaveCart(cart);
-        var count = GetCartCount(cart);
-
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (userId != null)
+        var book = await _bookRepository.GetByIdAsync(bookId);
+        if (book == null || !book.IsAvailable)
         {
-            await _hubContext.Clients.Group($"user_{userId}").SendAsync("ReceiveNotification", new
-            {
-                title = book.Title,
-                message = $"{book.Title} added to your cart successfully!",
-                cartCount = count
-            });
+            return NotFound(new { success = false, message = "This book is not available." });
         }
 
-        return Json(new { success = true, title = book.Title, cartCount = count, message = "Book added to cart successfully." });
+        var cart = HttpContext.Session.GetCart();
+        var item = cart.FirstOrDefault(c => c.BookId == bookId);
+
+        if (item == null)
+        {
+            item = new CartItem { BookId = book.Id };
+            cart.Add(item);
+        }
+
+        if (item.Quantity >= CartItem.MaxQuantity)
+        {
+            return BadRequest(new { success = false, message = $"You can order up to {CartItem.MaxQuantity} copies of a book." });
+        }
+
+        item.Title = book.Title;
+        item.Author = book.Author;
+        item.CoverImageUrl = book.CoverImageUrl;
+        item.Price = book.Price;
+        item.Quantity++;
+
+        return await SaveAndRespond(cart, $"{book.Title} added to your cart.");
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Remove(int bookId)
+    public async Task<IActionResult> Remove(int bookId)
     {
-        var cart = GetCart();
+        var cart = HttpContext.Session.GetCart();
         var item = cart.FirstOrDefault(c => c.BookId == bookId);
-        if (item == null) return NotFound(new { success = false, message = "Item not found in cart." });
+        if (item == null)
+        {
+            return NotFound(new { success = false, message = "This book is no longer in your cart." });
+        }
 
-        cart.RemoveAll(c => c.BookId == bookId);
-        SaveCart(cart);
-        var count = GetCartCount(cart);
-        
-        return Json(new { success = true, cartCount = count, message = "Book removed from cart." });
+        cart.Remove(item);
+        return await SaveAndRespond(cart, $"{item.Title} removed from your cart.");
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult UpdateQuantity(int bookId, int quantity)
+    public async Task<IActionResult> UpdateQuantity(int bookId, int quantity)
     {
-        if (quantity < 1) return BadRequest(new { success = false, message = "Quantity must be at least 1." });
+        if (quantity < 1 || quantity > CartItem.MaxQuantity)
+        {
+            return BadRequest(new { success = false, message = $"Quantity must be between 1 and {CartItem.MaxQuantity}." });
+        }
 
-        var cart = GetCart();
+        var cart = HttpContext.Session.GetCart();
         var item = cart.FirstOrDefault(c => c.BookId == bookId);
-        if (item == null) return NotFound(new { success = false, message = "Item not found in cart." });
+        if (item == null)
+        {
+            return NotFound(new { success = false, message = "This book is no longer in your cart." });
+        }
 
         item.Quantity = quantity;
-        SaveCart(cart);
-        var count = GetCartCount(cart);
-        
-        return Json(new { success = true, cartCount = count, message = "Quantity updated." });
+        return await SaveAndRespond(cart, "Quantity updated.", item.Subtotal);
+    }
+
+    private async Task<IActionResult> SaveAndRespond(List<CartItem> cart, string message, decimal itemSubtotal = 0)
+    {
+        HttpContext.Session.SaveCart(cart);
+        var cartCount = cart.Sum(i => i.Quantity);
+
+        // Keeps the user's other open tabs in sync.
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        await _hubContext.Clients.Group($"user_{userId}")
+            .SendAsync("ReceiveNotification", new { message, cartCount });
+
+        return Json(new
+        {
+            success = true,
+            message,
+            cartCount,
+            itemSubtotal = itemSubtotal.ToString("N2"),
+            cartTotal = cart.Sum(i => i.Subtotal).ToString("N2")
+        });
     }
 }

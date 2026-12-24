@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" font-family="Georgia, 'Times New Roman', serif" fill="#f1ead9">
+  <rect width="600" height="900" fill="#1f4a48"/>
+  <g fill="none" stroke="#d98e5f" stroke-width="10"><path d="M60 110 H220 V270 H60 Z M220 270 H380 V430 H220 Z M380 110 H540 V270 H380 Z M60 110 L220 270 M220 270 L380 430 M380 110 L540 270"/></g>
+  <text x="48" y="560" font-size="66" font-weight="700">Design</text>
+  <text x="48" y="634" font-size="66" font-weight="700">Patterns</text>
+  <text x="48" y="846" font-size="30">Erich Gamma</text>
+</svg>

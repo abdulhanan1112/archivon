@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" font-family="Georgia, 'Times New Roman', serif" fill="#1d2b26">
+  <rect width="600" height="900" fill="#e9e4d8"/>
+  <g fill="none" stroke="#2f6f5e" stroke-width="10"><path d="M60 130 H420 M60 190 H300 M120 250 H480 M120 310 H380 M60 370 H240"/></g>
+  <text x="48" y="560" font-size="66" font-weight="700">Clean</text>
+  <text x="48" y="634" font-size="66" font-weight="700">Code</text>
+  <text x="48" y="846" font-size="30">Robert C. Martin</text>
+</svg>

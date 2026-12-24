@@ -1,0 +1,37 @@
+@model Archivon.Web.Models.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<section class="container page page-narrow">
+    <h1>Your profile</h1>
+    <p class="lead-text">Signed in as @User.Identity?.Name</p>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="form-success" role="status">@TempData["Message"]</div>
+    }
+
+    <form asp-action="Profile" method="post" class="panel">
+        <div asp-validation-summary="ModelOnly" class="form-error"></div>
+
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label"></label>
+            <input asp-for="FullName" class="form-control" autocomplete="name" />
+            <span asp-validation-for="FullName" class="field-error"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="PhoneNumber" class="form-label"></label>
+            <input asp-for="PhoneNumber" class="form-control" autocomplete="tel" />
+            <span asp-validation-for="PhoneNumber" class="field-error"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save changes</button>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

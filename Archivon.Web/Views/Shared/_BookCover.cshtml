@@ -1,0 +1,7 @@
+@model Archivon.Web.Models.Book
+@{
+    const string noCover = "/images/books/no-cover.svg";
+    var cover = string.IsNullOrWhiteSpace(Model.CoverImageUrl) ? noCover : Model.CoverImageUrl;
+}
+<img src="@Url.Content(cover)" class="book-cover" width="600" height="900" alt="Cover of @Model.Title"
+     onerror="this.onerror=null; this.src='@noCover'" />

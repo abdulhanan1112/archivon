@@ -1,12 +1,12 @@
-using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Authorization;
 using Archivon.Web.Models;
 using Archivon.Web.Repositories;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 
 namespace Archivon.Web.Controllers;
 
+[Authorize]
 public class HomeController : Controller
 {
     private readonly IBookRepository _bookRepository;
@@ -18,15 +18,19 @@ public class HomeController : Controller
         _cache = cache;
     }
 
-    [Authorize]
     public async Task<IActionResult> Index()
     {
-        if (!_cache.TryGetValue("books", out IEnumerable<Book>? books))
-        {
-            books = await _bookRepository.GetAllBooksAsync();
-            _cache.Set("books", books, TimeSpan.FromMinutes(5));
-        }
-        return View((List<Book>)books);
+        return View(await GetCachedBooksAsync());
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> SearchBooks(string? searchTerm)
+    {
+        var books = string.IsNullOrWhiteSpace(searchTerm)
+            ? await GetCachedBooksAsync()
+            : await _bookRepository.SearchBooksAsync(searchTerm.Trim());
+
+        return PartialView("_BookList", books);
     }
 
     [AllowAnonymous]
@@ -41,32 +45,21 @@ public class HomeController : Controller
         return RedirectToAction("Register", "Account");
     }
 
-    [HttpGet]
-    public async Task<IActionResult> SearchBooks(string searchTerm)
+    [AllowAnonymous]
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error(int? id)
     {
-        if (string.IsNullOrWhiteSpace(searchTerm))
+        return View(new ErrorViewModel { StatusCode = id ?? 500 });
+    }
+
+    private async Task<List<Book>> GetCachedBooksAsync()
+    {
+        if (!_cache.TryGetValue("books", out List<Book>? books) || books == null)
         {
-            var all = await _bookRepository.GetAllBooksAsync();
-            return Json(all);
+            books = await _bookRepository.GetAllAsync();
+            _cache.Set("books", books, TimeSpan.FromMinutes(5));
         }
 
-        var books = await _bookRepository.SearchBooksAsync(searchTerm);
-        return Json(books);
-    }
-
-    public IActionResult About()
-    {
-        return View();
-    }
-
-    public IActionResult Contact()
-    {
-        return View();
-    }
-
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        return books;
     }
 }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" font-family="Georgia, 'Times New Roman', serif" fill="#f4efe4">
+  <rect width="600" height="900" fill="#23395b"/>
+  <g fill="none" stroke="#e0a458" stroke-width="10"><path d="M190 130 L90 260 L190 390 M410 130 L510 260 L410 390 M340 110 L260 410"/></g>
+  <text x="48" y="560" font-size="66" font-weight="700">The</text>
+  <text x="48" y="634" font-size="66" font-weight="700">Pragmatic</text>
+  <text x="48" y="708" font-size="66" font-weight="700">Programmer</text>
+  <text x="48" y="846" font-size="30">Andrew Hunt</text>
+</svg>

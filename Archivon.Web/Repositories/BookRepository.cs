@@ -4,37 +4,45 @@ using Npgsql;
 
 namespace Archivon.Web.Repositories;
 
-public class BookRepository : IBookRepository, IRepository<Book>
+public class BookRepository : IBookRepository
 {
-    private string _connectionString="Host=localhost;Port=5432;Database=archivon;Username=postgres;Password=postgres123";
-    public async Task<IEnumerable<Book>> GetAllAsync() => await GetAllBooksAsync();
+    private readonly string _connectionString;
 
-    public async Task<IEnumerable<Book>> GetAllBooksAsync()
+    public BookRepository(IConfiguration configuration)
     {
-        using (NpgsqlConnection conn=new NpgsqlConnection(_connectionString)){
-            
-            const string query="""select * from books""";
-            return  await conn.QueryAsync<Book>(query);
-            
-        }
-        
+        _connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is missing.");
     }
 
-    public async Task<IEnumerable<Book>> SearchBooksAsync(string searchTerm)
+    public async Task<List<Book>> GetAllAsync()
     {
-        using (var connection = new NpgsqlConnection(_connectionString)){
-            
-            const string query ="""select * from books WHERE is_available = TRUE AND (title ILIKE @term OR author ILIKE @term)""";
-            return await connection.QueryAsync<Book>(query, new { term = $"%{searchTerm}%" });
-        }
+        const string sql = "SELECT * FROM books WHERE is_available = TRUE ORDER BY id";
+
+        using var connection = new NpgsqlConnection(_connectionString);
+        var books = await connection.QueryAsync<Book>(sql);
+        return books.ToList();
+    }
+
+    public async Task<List<Book>> SearchBooksAsync(string searchTerm)
+    {
+        const string sql = @"SELECT * FROM books
+                             WHERE is_available = TRUE
+                             AND (title ILIKE @term OR author ILIKE @term)
+                             ORDER BY id";
+
+        // Treat % and _ as normal characters instead of wildcards.
+        var escaped = searchTerm.Replace(@"\", @"\\").Replace("%", @"\%").Replace("_", @"\_");
+
+        using var connection = new NpgsqlConnection(_connectionString);
+        var books = await connection.QueryAsync<Book>(sql, new { term = $"%{escaped}%" });
+        return books.ToList();
     }
 
     public async Task<Book?> GetByIdAsync(int id)
     {
-        using (var connection = new NpgsqlConnection(_connectionString)){
-            
-            const string sql = """select * from books  WHERE id = @id""";
-            return await connection.QueryFirstOrDefaultAsync<Book>(sql, new { id });
-        }
+        const string sql = "SELECT * FROM books WHERE id = @id";
+
+        using var connection = new NpgsqlConnection(_connectionString);
+        return await connection.QueryFirstOrDefaultAsync<Book>(sql, new { id });
     }
 }

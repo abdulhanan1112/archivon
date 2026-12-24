@@ -2,8 +2,7 @@ using Archivon.Web.Models;
 
 namespace Archivon.Web.Repositories;
 
-public interface IBookRepository
+public interface IBookRepository : IRepository<Book>
 {
-    Task<IEnumerable<Book>> GetAllBooksAsync();
-    Task<IEnumerable<Book>> SearchBooksAsync(string searchTerm);
+    Task<List<Book>> SearchBooksAsync(string searchTerm);
 }

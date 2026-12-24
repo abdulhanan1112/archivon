@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" font-family="Georgia, 'Times New Roman', serif" fill="#f7ecdc">
+  <rect width="600" height="900" fill="#7a2e2e"/>
+  <g fill="none" stroke="#e8b84b" stroke-width="10"><path d="M300 130 L170 260 M300 130 L430 260 M170 260 L100 390 M170 260 L240 390 M430 260 L360 390 M430 260 L500 390"/><g fill="#7a2e2e"><circle cx="300" cy="130" r="30"/><circle cx="170" cy="260" r="30"/><circle cx="430" cy="260" r="30"/><circle cx="100" cy="390" r="30"/><circle cx="240" cy="390" r="30"/><circle cx="360" cy="390" r="30"/><circle cx="500" cy="390" r="30"/></g></g>
+  <text x="48" y="560" font-size="54" font-weight="700">Introduction</text>
+  <text x="48" y="622" font-size="54" font-weight="700">to Algorithms</text>
+  <text x="48" y="846" font-size="30">Thomas H. Cormen</text>
+</svg>

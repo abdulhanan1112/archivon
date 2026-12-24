@@ -1,26 +1,54 @@
 @model List<Archivon.Web.Models.CartItem>
-@{ ViewData["Title"] = "Cart"; }
-<table class="table">
-    <thead><tr><th>Title</th><th>Qty</th><th>Price</th><th></th></tr></thead>
-    <tbody>
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>@item.Title</td>
-            <td>@item.Quantity</td>
-            <td>PKR @(item.Price * item.Quantity)</td>
-            <td>
-                <form class="remove-form" data-book-id="@item.BookId" method="post">
-                    <input type="hidden" name="bookId" value="@item.BookId" />
-                    <button class="btn btn-sm btn-danger remove-btn" type="submit">Remove</button>
-                </form>
-            </td>
-        </tr>
-    }
-    </tbody>
-</table>
-<p class="fw-bold">Total: PKR @Model.Sum(i => i.Price * i.Quantity)</p>
 
-@section Scripts {
-    <script src="~/js/cart.js" asp-append-version="true"></script>
+@{
+    ViewData["Title"] = "Cart";
 }
+
+<section class="container page">
+    <h1>Your cart</h1>
+
+    <div id="emptyCart" class="empty-state @(Model.Count > 0 ? "d-none" : "")">
+        <h3>Your cart is empty</h3>
+        <p>Books you add will show up here.</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Browse books</a>
+    </div>
+
+    @if (Model.Count > 0)
+    {
+        <div class="cart-layout" id="cartContent">
+            <ul class="cart-items">
+                @foreach (var item in Model)
+                {
+                    <li class="cart-item" data-book-id="@item.BookId">
+                        <partial name="_BookCover" model="new Book { Title = item.Title, CoverImageUrl = item.CoverImageUrl }" />
+                        <div class="cart-item-info">
+                            <h2 class="book-title">@item.Title</h2>
+                            <p class="book-author">@item.Author</p>
+                            <p class="cart-unit-price">PKR @item.Price.ToString("N2") each</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <label class="visually-hidden" for="qty-@item.BookId">Quantity of @item.Title</label>
+                            <input type="number" id="qty-@item.BookId" class="form-control quantity-input"
+                                   value="@item.Quantity" min="1" max="@CartItem.MaxQuantity" />
+                            <button type="button" class="btn btn-link remove-btn" aria-label="Remove @item.Title">Remove</button>
+                        </div>
+                        <span class="price">PKR <span class="item-subtotal">@item.Subtotal.ToString("N2")</span></span>
+                    </li>
+                }
+            </ul>
+
+            <aside class="cart-summary">
+                <h2>Summary</h2>
+                <div class="summary-row">
+                    <span>Books</span>
+                    <span class="cart-count-text">@Model.Sum(i => i.Quantity)</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span>PKR <span id="cartTotal">@Model.Sum(i => i.Subtotal).ToString("N2")</span></span>
+                </div>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary w-100">Continue browsing</a>
+            </aside>
+        </div>
+    }
+</section>

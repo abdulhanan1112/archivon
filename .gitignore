@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+publish/
+
+# IDE and user files
+.idea/
+.vs/
+.vscode/
+*.user
+
+# Local secrets
+.env

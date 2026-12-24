@@ -4,24 +4,28 @@
     ViewData["Title"] = "Login";
 }
 
-<section class="py-4">
-    <div class="form-card card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
-        <h1 class="h3 mb-3 text-center">Login to Archivon</h1>
-        <p class="text-muted text-center mb-4">Access your bookstore account</p>
+<section class="container auth-page">
+    <partial name="_AuthArt" />
+    <div class="auth-form">
+        <h1>Welcome back</h1>
+        <p class="lead-text">Log in to browse books and manage your cart.</p>
 
-        <form asp-action="Login" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <form asp-action="Login" asp-route-returnUrl="@Context.Request.Query["returnUrl"]" method="post">
+            <div asp-validation-summary="ModelOnly" class="form-error"></div>
 
             <div class="mb-3">
                 <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" placeholder="name@example.com" />
-                <span asp-validation-for="Email" class="text-danger"></span>
+                <input asp-for="Email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="field-error"></span>
             </div>
 
             <div class="mb-3">
                 <label asp-for="Password" class="form-label"></label>
-                <input asp-for="Password" class="form-control" placeholder="Enter your password" />
-                <span asp-validation-for="Password" class="text-danger"></span>
+                <div class="password-field">
+                    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                    <button type="button" class="toggle-password" aria-label="Show password">Show</button>
+                </div>
+                <span asp-validation-for="Password" class="field-error"></span>
             </div>
 
             <div class="form-check mb-4">
@@ -32,13 +36,11 @@
             <button type="submit" class="btn btn-primary w-100">Login</button>
         </form>
 
-        <div class="text-center mt-4">
-            <p class="mb-1">Don't have an account? <a asp-controller="Account" asp-action="Register">Signup</a></p>
-            <a asp-controller="Home" asp-action="Index">Back to Home</a>
-        </div>
+        <p class="auth-switch">Don't have an account? <a asp-action="Register">Signup</a></p>
     </div>
 </section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/password.js" asp-append-version="true"></script>
 }
